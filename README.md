@@ -1,8 +1,6 @@
 # Flowqueue-Clinical-Ai-Agent-Prototype
 AI-assisted clinical workflow coordination platform combining deterministic automation, intelligent orchestration, and human-in-the-loop governance.
 
-# FlowQueue Deterministic Policy Gate — Prototype
-
 **Capstone Group 7** (T.J. Randall & Wilson Chung Nam Wan)  
 ITC 6711 · FlowQueue Autonomous Retention & Workflow Orchestration Platform
 
