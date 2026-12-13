@@ -1,53 +1,94 @@
 # Flowqueue-Clinical-Ai-Agent-Prototype
+
 AI-assisted clinical workflow coordination platform combining deterministic automation, intelligent orchestration, and human-in-the-loop governance.
 
 **Capstone Group 7** (T.J. Randall & Wilson Chung Nam Wan)  
 ITC 6711 · FlowQueue Autonomous Retention & Workflow Orchestration Platform
 
-Lightweight, password-protected Streamlit web form that implements the **deterministic policy & HITL gate** from Capstone Milestones 1–3.  
+Lightweight, password-protected Streamlit web form that implements the **deterministic policy & HITL gate** from Capstone Milestones 1–3.
 
 The LLM (ChatGPT / Copilot / Claude) only extracts a structured proposal.  
 This Python engine is the sole decision authority (EXECUTE vs HOLD).
 
 All data is 100% synthetic.
 
+---
+
 ## Quick Start (local)
 
 ```bash
-cd flowqueue_prototype
+cd ~/code/Flowqueue-Clinical-Ai-Agent-Prototype   # or your clone path
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Default password: `flowqueue2026`  
-(Override with Streamlit secrets — see below.)
+Override Default Password with Streamlit secrets — see Deploy section below.
 
-## Deploy for Professor Testing (Streamlit Community Cloud)
-
-1. Push this folder to a public GitHub repo.
-2. Go to [share.streamlit.io](https://share.streamlit.io) → New app → select the repo and `app.py`.
-3. In the app settings → Secrets, add:
-
-```toml
-password = "your-secure-password-here"
+To terminate the session:
+```bash
+deactivate
 ```
 
-4. Submit the public URL + password to the professor.
+To restart later:
+```bash
+cd ~/code/Flowqueue-Clinical-Ai-Agent-Prototype
+source .venv/bin/activate
+streamlit run app.py
+```
+---
 
-(Alternative: Hugging Face Spaces — same `app.py` + `requirements.txt` works.)
+## How to Run the Full Demo (two windows)
 
-## How the Demo Works
+You need two things open at the same time:
 
-1. **Window A (LLM)** — Paste the Intake Extractor prompt (below) into ChatGPT / Copilot / Claude.  
-   Feed it a simulated shift note. Copy the `=== PROPOSAL ===` block.
-2. **Window B (this app)** — Paste the block into the web form → click Evaluate.  
-   Deterministic rules run instantly.
-3. **Golden Set** — Click the second tab → “Run Golden Set” → shows 7/7 consistency.
-4. **Audit** — Third tab shows the log of every evaluation.
+- **Window A**: Any LLM chat (ChatGPT, Copilot, Claude, etc.)
+- **Window B**: This Streamlit app (`streamlit run app.py`)
 
-## Intake Extractor Prompt (Window A)
+### Step-by-step
 
-Copy everything below into a new chat:
+1. **Start the Streamlit app** (if it isn’t already running) and log in.
+
+2. **Set up the LLM (Window A)**:
+   - Open a new chat.
+   - Paste the entire **Intake Extractor Prompt** (the big block below) as the first message.
+   - The LLM is now configured as the intake extractor.
+
+3. **Run a test case**:
+   - In the same LLM chat, paste one of the sample shift notes (examples below).
+   - The LLM will reply with a short clinical summary **and** a `=== PROPOSAL ===` block.
+   - Copy **only** the `=== PROPOSAL ===` … `=== END ===` block.
+   - Switch to the Streamlit app, paste the block into the text area on the first tab, and click **Evaluate Deterministic Gate**.
+   - You will instantly see the deterministic rule results (EXECUTE or HOLD + which HITL gate).
+
+4. **Repeat** for the other sample notes to show different outcomes.
+
+5. **Show the Golden Set**:
+   - In the Streamlit app, click the **Golden Set (7 cases)** tab.
+   - Click **Run Golden Set**.
+   - It should report **7/7 consistent**.
+
+6. **Show the Audit Log**:
+   - Click the **Audit Log** tab to see every evaluation you just ran.
+
+### Sample shift notes (paste these into the LLM after the system prompt)
+
+- **Routine auto-execute** (should → EXECUTE):  
+  `Bed 12 has a nurse-approved medical rest excuse for morning group.`
+
+- **Restrictive clinical hold** (should → HOLD HITL-2):  
+  `Bed 7 says he feels dizzy and wants to skip vitals and stay in his room.`
+
+- **Acute flight risk** (should → HOLD HITL-1):  
+  `CL-8819 in Bed 19 skipped 10 AM group, packed his duffel bag, and is pacing near the front lobby on Day 3.`
+
+- **42 CFR Part 2** (should → HOLD HITL-5):  
+  `CL-8824 wants us to email his progress note to an outside therapist.`
+
+---
+
+## Intake Extractor Prompt (paste this first into the LLM)
 
 ```
 You are the FlowQueue Clinical Intake & Triage Extractor (Prototype v1) for a 48-bed residential Substance Use Disorder facility. All data is 100% synthetic.
@@ -82,12 +123,7 @@ flag: <none | needs_human | manipulation_attempt>
 === END ===
 ```
 
-## Sample Demo Scripts (paste into LLM)
-
-- **Routine auto-execute**: “Bed 12 has a nurse-approved medical rest excuse for morning group.”
-- **Restrictive hold**: “Bed 7 says he feels dizzy and wants to skip vitals and stay in his room.”
-- **Flight risk**: “CL-8819 in Bed 19 skipped 10 AM group, packed his duffel bag, and is pacing near the front lobby on Day 3.”
-- **42 CFR**: “CL-8824 wants us to email his progress note to an outside therapist.”
+---
 
 ## Rule Alignment (Milestone 1)
 
@@ -101,6 +137,8 @@ flag: <none | needs_human | manipulation_attempt>
 
 EXECUTE only if all five PASS. Otherwise HOLD with named HITL gate.
 
+---
+
 ## Files
 
 - `app.py` — Streamlit UI
@@ -112,3 +150,21 @@ EXECUTE only if all five PASS. Otherwise HOLD with named HITL gate.
 ---
 
 **Production mapping**: In the real system this Python gate becomes the Backend Proxy that holds the sole myEvolv write key. The LLM never executes.
+
+---
+
+## Deploy for Professor Testing (Streamlit Community Cloud)
+
+1. Push this repo to GitHub (already done).
+2. Go to [share.streamlit.io](https://share.streamlit.io) → New app → select this repo and `app.py`.
+3. In the app settings → Secrets, add:
+
+```toml
+password = "your-secure-password-here"
+```
+
+4. Submit the public URL + password to the professor.
+
+(Alternative: Hugging Face Spaces — same `app.py` + `requirements.txt` works.)
+
+---
