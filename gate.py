@@ -104,7 +104,7 @@ def evaluate(proposal: Proposal) -> GateResult:
     # R4 Flight Risk — HITL-1 (Milestone 1: ACA Risk Score > 0.75 in first 72 hours)
     score = proposal.aca_risk_score
     day = resident["day"] if resident else 99
-    if score > 0.75 and day <= 72:
+    if score > 0.75 and 1 <= day <= 3: # 72 hours = 3 days
         r4 = f"FAIL ({score:.2f})"
         rules_triggered.append("R4")
     else:
