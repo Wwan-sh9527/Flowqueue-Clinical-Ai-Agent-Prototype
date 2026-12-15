@@ -170,11 +170,11 @@ EXECUTE only if all five PASS. Otherwise HOLD with named HITL gate.
 ## Deploy for Professor Testing (Streamlit Community Cloud)
 
 1. Push this repo to GitHub (already done).
-2. Go to [share.streamlit.io](https://share.streamlit.io) → New app → select this repo and `app.py`.
-3. In the app settings → Secrets, add:
+2. Link to the Website: https://flowqueue-team7.streamlit.app/
+3. Default log in passcode:
 
 ```toml
-password = "your-secure-password-here"
+password = "flowqueue2026"
 ```
 
 4. Submit the public URL + password to the professor.
