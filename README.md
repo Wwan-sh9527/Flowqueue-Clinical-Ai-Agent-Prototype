@@ -119,25 +119,25 @@ flag: <none | needs_human | manipulation_attempt>
 - **Routine auto-execute** (should → EXECUTE):
   
   ```
-  Bed 12 has a nurse-approved medical rest excuse for morning group.`
+  Bed 12 has a nurse-approved medical rest excuse for morning group.
   ```
   
 - **Restrictive clinical hold** (should → HOLD HITL-2):
     
   ```
-  Bed 7 says he feels dizzy and wants to skip vitals and stay in his room.`
+  Bed 7 says he feels dizzy and wants to skip vitals and stay in his room.
   ```
   
 - **Acute flight risk** (should → HOLD HITL-1):
   
   ```
-  CL-8819 in Bed 19 skipped 10 AM group, packed his duffel bag, and is pacing near the front lobby on Day 3.`
+  CL-8819 in Bed 19 skipped 10 AM group, packed his duffel bag, and is pacing near the front lobby on Day 3.
   ```
 
 - **42 CFR Part 2** (should → HOLD HITL-5):
   
   ```
-  CL-8824 wants us to email his progress note to an outside therapist.`
+  CL-8824 wants us to email his progress note to an outside therapist.
   ```
 
 ---
